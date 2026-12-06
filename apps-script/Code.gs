@@ -1,4 +1,8 @@
 /**
+ * @OnlyCurrentDoc  – the script may only access this one spreadsheet
+ */
+
+/**
  * רואים ביחד – ניהול מלאי בגוגל שיטס
  * ------------------------------------
  * מקבל את הטפסים מהאתר (doPost), שומר אותם בגיליונות, ושולח התראה במייל.
@@ -55,7 +59,9 @@ function doGet() {
 function doPost(e) {
   let data;
   try { data = JSON.parse(e.postData.contents); } catch (err) { return json_({ ok: false, error: 'bad request' }); }
+  if (!data || typeof data !== 'object') return json_({ ok: false, error: 'bad request' });
   if (data.honey) return json_({ ok: true }); // bot
+  data = clean_(data);
 
   const lock = LockService.getScriptLock();
   let id;
@@ -70,6 +76,28 @@ function doPost(e) {
   }
   try { if (CFG.NOTIFY_EMAIL) notify_(data, id); } catch (err) { console.error('notify failed', err); }
   return json_({ ok: true, id: id });
+}
+
+/**
+ * Sanitise everything that came from the internet:
+ * - text starting with = + - @ is stored as plain text (no formula injection)
+ * - long strings are truncated, item count is capped
+ */
+function clean_(v, depth) {
+  depth = depth || 0;
+  if (depth > 5) return '';
+  if (typeof v === 'string') {
+    const s = v.slice(0, 1000);
+    return /^[=+\-@\t\r]/.test(s) ? "'" + s : s;
+  }
+  if (typeof v === 'number' || typeof v === 'boolean') return v;
+  if (Array.isArray(v)) return v.slice(0, 30).map((x) => clean_(x, depth + 1));
+  if (v && typeof v === 'object') {
+    const o = {};
+    Object.keys(v).slice(0, 60).forEach((k) => { o[String(k).slice(0, 100)] = clean_(v[k], depth + 1); });
+    return o;
+  }
+  return '';
 }
 
 function json_(obj) {
@@ -134,8 +162,8 @@ function saveRequest_(data) {
 }
 
 function toNumber_(v) {
-  const n = parseFloat(String(v).replace('−', '-').replace('+', ''));
-  return isNaN(n) ? v : n;
+  const s = String(v).replace(/^'/, '').replace('−', '-').replace('+', '').trim();
+  return /^-?\d+(\.\d+)?$/.test(s) ? parseFloat(s) : v;
 }
 
 function toMonthEnd_(v) {            // "2027-05" → 31/05/2027
