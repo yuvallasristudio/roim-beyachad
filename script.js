@@ -129,22 +129,34 @@ function collectNamed(form) {
   return data;
 }
 
+// Returns the list of missing fields (empty = valid). Marks them, focuses and scrolls to the first one.
 function validate(form) {
-  let ok = true;
+  const missing = [];
+  let first = null;
+  const nameOf = (el) => {
+    if (el.name === "הסכמה") return "תיבת האישור";
+    const label = el.closest("label");
+    return label ? label.firstChild.textContent.replace("*", "").trim() : el.name;
+  };
   form.querySelectorAll("[required]").forEach((el) => {
     const bad = el.type === "checkbox" ? !el.checked : !el.value.trim();
-    el.classList.toggle("invalid", bad); el.setAttribute("aria-invalid", bad);
-    if (bad && ok) { el.focus(); ok = false; }
+    el.classList.toggle("invalid", bad);
+    el.setAttribute("aria-invalid", bad);
+    if (bad) { missing.push(nameOf(el)); first = first || el; }
   });
-  // checkbox groups marked with a required legend: at least one must be ticked
+  // checkbox groups (fieldset.choices): at least one must be ticked
   form.querySelectorAll("fieldset.choices").forEach((fs) => {
     const boxes = fs.querySelectorAll("input[type=checkbox]");
     const bad = ![...boxes].some((b) => b.checked);
     fs.classList.toggle("invalid", bad);
     boxes.forEach((b) => b.setAttribute("aria-invalid", bad));
-    if (bad && ok) { boxes[0].focus(); ok = false; }
+    if (bad) { missing.push(fs.querySelector("legend").textContent.replace("*", "").trim()); first = first || boxes[0]; }
   });
-  return ok;
+  if (first) {
+    first.scrollIntoView({ behavior: "smooth", block: "center" });
+    first.focus({ preventScroll: true });
+  }
+  return missing;
 }
 
 function mailtoFallback(subject, data) {
@@ -174,7 +186,12 @@ async function submit(form, subject, data, structured) {
   const btn = form.querySelector("button[type=submit]");
   status.className = "form-status";
   if (form.querySelector(".hp input").value) return; // bot
-  if (!validate(form)) { status.textContent = "נא למלא את שדות החובה המסומנים."; status.classList.add("err"); return; }
+  const missing = validate(form);
+  if (missing.length) {
+    status.textContent = `כדי לשלוח, צריך להשלים: ${missing.join(", ")}`;
+    status.classList.add("err");
+    return;
+  }
 
   btn.disabled = true;
   status.textContent = "שולח…";
@@ -223,6 +240,8 @@ document.querySelectorAll("fieldset.choices input").forEach((b) => b.addEventLis
   fs.querySelectorAll("input").forEach((x) => x.removeAttribute("aria-invalid"));
 }));
 
+document.querySelectorAll("input[type=checkbox][required]").forEach((el) =>
+  el.addEventListener("change", () => { if (el.checked) { el.classList.remove("invalid"); el.removeAttribute("aria-invalid"); } }));
 document.querySelectorAll("[required]").forEach((el) =>
   el.addEventListener("input", () => { el.classList.remove("invalid"); el.removeAttribute("aria-invalid"); }));
 

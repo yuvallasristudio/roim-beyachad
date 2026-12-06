@@ -239,3 +239,10 @@ details p { margin: 10px 0 0; color: var(--muted); }
 }
 fieldset.choices.invalid legend { color: var(--coral); }
 fieldset.choices.invalid legend::after { content: " – נא לבחור לפחות אפשרות אחת"; font-weight: 500; font-size: .95rem; }
+
+/* visible error state on checkboxes and their labels */
+label.check:has(input.invalid) { color: var(--coral); }
+label.check input.invalid { outline: 3px solid var(--coral); outline-offset: 2px; }
+label.check.consent:has(input.invalid)::after { content: "⚠ יש לסמן את התיבה כדי לשלוח"; display: block; font-weight: 700; margin-top: 4px; }
+label.check.consent:has(input.invalid) a { color: var(--coral); }
+.form-status.err { background: #FDECEC; border-radius: 10px; padding: 10px 14px; }
