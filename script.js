@@ -122,7 +122,9 @@ function collectNamed(form) {
   form.querySelectorAll("[name]").forEach((el) => {
     if (el.name === "_honey") return;
     const v = fieldValue(el);
-    if (v) data[el.name] = v;
+    if (!v) return;
+    // several ticked checkboxes with the same name → one comma-separated value
+    data[el.name] = el.type === "checkbox" && data[el.name] ? `${data[el.name]}, ${v}` : v;
   });
   return data;
 }
@@ -133,6 +135,14 @@ function validate(form) {
     const bad = el.type === "checkbox" ? !el.checked : !el.value.trim();
     el.classList.toggle("invalid", bad); el.setAttribute("aria-invalid", bad);
     if (bad && ok) { el.focus(); ok = false; }
+  });
+  // checkbox groups marked with a required legend: at least one must be ticked
+  form.querySelectorAll("fieldset.choices").forEach((fs) => {
+    const boxes = fs.querySelectorAll("input[type=checkbox]");
+    const bad = ![...boxes].some((b) => b.checked);
+    fs.classList.toggle("invalid", bad);
+    boxes.forEach((b) => b.setAttribute("aria-invalid", bad));
+    if (bad && ok) { boxes[0].focus(); ok = false; }
   });
   return ok;
 }
@@ -199,6 +209,19 @@ document.getElementById("need-form").addEventListener("submit", (e) => {
   const structured = { form: "request", honey: form.querySelector(".hp input").value, fields: data };
   submit(form, `בקשת משקפיים – ${data["שם"] || ""}`, data, structured);
 });
+
+document.getElementById("volunteer-form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const form = e.currentTarget;
+  const data = collectNamed(form);
+  const structured = { form: "volunteer", honey: form.querySelector(".hp input").value, fields: data };
+  submit(form, `מתנדב/ת חדש/ה – ${data["שם"] || ""}`, data, structured);
+});
+document.querySelectorAll("fieldset.choices input").forEach((b) => b.addEventListener("change", () => {
+  const fs = b.closest("fieldset");
+  fs.classList.remove("invalid");
+  fs.querySelectorAll("input").forEach((x) => x.removeAttribute("aria-invalid"));
+}));
 
 document.querySelectorAll("[required]").forEach((el) =>
   el.addEventListener("input", () => { el.classList.remove("invalid"); el.removeAttribute("aria-invalid"); }));

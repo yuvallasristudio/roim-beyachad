@@ -18,6 +18,7 @@ const SHEETS = {
   donations: 'תרומות',
   inventory: 'מלאי',
   requests: 'בקשות',
+  volunteers: 'מתנדבים',
   dash: 'לוח בקרה',
   match: 'חיפוש התאמה',
 };
@@ -35,6 +36,8 @@ const REQ_HEADERS = ['מזהה בקשה', 'תאריך', 'שם', 'טלפון', '�
 const INV_STATUS = ['ממתין לאיסוף', 'התקבל – לבדיקה', 'במלאי', 'שמור לבקשה', 'נמסר', 'לא תקין'];
 const DON_STATUS = ['חדש', 'תואם איסוף', 'התקבל', 'בוטל'];
 const REQ_STATUS = ['חדש', 'בבדיקה', 'נמצאה התאמה', 'נמסר', 'אין התאמה כרגע'];
+const VOL_HEADERS = ['מזהה מתנדב', 'תאריך', 'שם', 'טלפון', 'אימייל', 'עיר / אזור', 'תחומי עזרה', 'רכב', 'זמינות', 'מקצוע / רישיון', 'הערות', 'סטטוס', 'הערות פנימיות'];
+const VOL_STATUS = ['חדש', 'שוחחנו', 'פעיל', 'לא פעיל'];
 const ITEM_TYPES = ['משקפי ראייה (כולל שמש עם מרשם)', 'משקפי קריאה', 'עדשות מגע', 'מסגרת בלבד', 'נוזל לעדשות / אביזרים', 'אחר'];
 
 // תוויות השדות באתר → עמודות בגיליון המלאי
@@ -67,7 +70,9 @@ function doPost(e) {
   let id;
   try {
     lock.waitLock(20000);
-    id = data.form === 'request' ? saveRequest_(data) : saveDonation_(data);
+    id = data.form === 'request' ? saveRequest_(data)
+      : data.form === 'volunteer' ? saveVolunteer_(data)
+      : saveDonation_(data);
   } catch (err) {
     console.error(err);
     return json_({ ok: false, error: String(err) });
@@ -161,6 +166,16 @@ function saveRequest_(data) {
   return id;
 }
 
+function saveVolunteer_(data) {
+  const f = data.fields || {};
+  const id = nextId_('V');
+  sheet_(SHEETS.volunteers).appendRow([
+    id, new Date(), f['שם'] || '', f['טלפון'] || '', f['אימייל'] || '', f['עיר / אזור'] || '',
+    f['תחומי עזרה'] || '', f['רכב'] || '', f['זמינות'] || '', f['מקצוע / רישיון'] || '', f['הערות'] || '', 'חדש', '',
+  ]);
+  return id;
+}
+
 function toNumber_(v) {
   const s = String(v).replace(/^'/, '').replace('−', '-').replace('+', '').trim();
   return /^-?\d+(\.\d+)?$/.test(s) ? parseFloat(s) : v;
@@ -199,6 +214,11 @@ function notify_(data, id) {
   if (data.form === 'request') {
     const f = data.fields || {};
     subject = `👓 בקשת משקפיים חדשה ${id} – ${f['שם'] || ''}`;
+    html = table(f);
+  } else if (data.form === 'volunteer') {
+    const f = data.fields || {};
+    replyTo = f['אימייל'];
+    subject = `🙋 מתנדב/ת חדש/ה ${id} – ${f['שם'] || ''} (${f['עיר / אזור'] || ''})`;
     html = table(f);
   } else {
     const d = data.donor || {};
@@ -274,6 +294,11 @@ function setup() {
   setList_(don, DON_HEADERS.indexOf('סטטוס') + 1, DON_STATUS);
   setList_(req, REQ_HEADERS.indexOf('סטטוס') + 1, REQ_STATUS);
 
+  const vol = prepSheet_(ss, SHEETS.volunteers, VOL_HEADERS, '#7B5EA7');
+  vol.getRange(2, 2, vol.getMaxRows() - 1).setNumberFormat('dd/mm/yyyy HH:mm');
+  vol.getRange(2, 4, vol.getMaxRows() - 1).setNumberFormat('@');
+  setList_(vol, VOL_HEADERS.indexOf('סטטוס') + 1, VOL_STATUS);
+
   // colour rows by status
   const S = L('סטטוס');
   const invRange = inv.getRange(2, 1, inv.getMaxRows() - 1, INV_HEADERS.length);
@@ -327,7 +352,8 @@ function buildDashboard_(ss, L) {
   const sh = ss.getSheetByName(SHEETS.dash) || ss.insertSheet(SHEETS.dash, 0);
   sh.clear();
   sh.setRightToLeft(true);
-  const inv = `'${SHEETS.inventory}'!`, don = `'${SHEETS.donations}'!`, req = `'${SHEETS.requests}'!`;
+  const inv = `'${SHEETS.inventory}'!`, don = `'${SHEETS.donations}'!`, req = `'${SHEETS.requests}'!`, vol = `'${SHEETS.volunteers}'!`;
+  const vs = colLetter_(VOL_HEADERS.indexOf('סטטוס') + 1), volSt = `${vol}${vs}:${vs}`;
   const st = `${inv}${L('סטטוס')}:${L('סטטוס')}`, qty = `${inv}${L('כמות')}:${L('כמות')}`;
   const type = `${inv}${L('סוג פריט')}:${L('סוג פריט')}`, exp = `${inv}${L('תוקף')}:${L('תוקף')}`;
 
@@ -337,17 +363,23 @@ function buildDashboard_(ss, L) {
     ['תרומות שממתינות לטיפול', `=COUNTIF(${don}K:K,"חדש")+COUNTIF(${don}K:K,"תואם איסוף")`, ''],
     ['בקשות פתוחות', `=COUNTIF(${req}J:J,"חדש")+COUNTIF(${req}J:J,"בבדיקה")`, ''],
     [`פריטים במלאי שתוקפם פג בתוך ${CFG.EXPIRY_WARN_DAYS} יום`, `=COUNTIFS(${st},"במלאי",${exp},"<="&(TODAY()+${CFG.EXPIRY_WARN_DAYS}),${exp},"<>")`, ''],
-    ['', '', ''],
-    ['מלאי לפי סטטוס', 'שורות', 'יחידות']];
+    ['מתנדבים חדשים שממתינים לשיחה', `=COUNTIF(${volSt},"חדש")`, ''],
+    ['מתנדבים פעילים', `=COUNTIF(${volSt},"פעיל")`, '']];
+  const summaryCount = rows.length - 3;
+  const headerRows = [3];
+  rows.push(['', '', '']);
+  headerRows.push(rows.length + 1);
+  rows.push(['מלאי לפי סטטוס', 'שורות', 'יחידות']);
   INV_STATUS.forEach((s) => rows.push([s, `=COUNTIF(${st},"${s}")`, `=SUMIF(${st},"${s}",${qty})`]));
-  rows.push(['', '', ''], ['במלאי עכשיו, לפי סוג', 'שורות', 'יחידות']);
+  rows.push(['', '', '']);
+  headerRows.push(rows.length + 1);
+  rows.push(['במלאי עכשיו, לפי סוג', 'שורות', 'יחידות']);
   ITEM_TYPES.forEach((t) => rows.push([t, `=COUNTIFS(${type},"${t}",${st},"במלאי")`, `=SUMIFS(${qty},${type},"${t}",${st},"במלאי")`]));
 
   sh.getRange(1, 1, rows.length, 3).setValues(rows);
   sh.getRange('A1').setFontSize(18).setFontWeight('bold').setFontColor('#1F8A8A');
-  [3, 9, 9 + INV_STATUS.length + 2].forEach((r) =>
-    sh.getRange(r, 1, 1, 3).setFontWeight('bold').setBackground('#FFF8EE'));
-  sh.getRange(4, 2, 4, 1).setFontWeight('bold').setFontSize(14);
+  headerRows.forEach((r) => sh.getRange(r, 1, 1, 3).setFontWeight('bold').setBackground('#FFF8EE'));
+  sh.getRange(4, 2, summaryCount, 1).setFontWeight('bold').setFontSize(14);
   sh.setColumnWidth(1, 300); sh.setColumnWidth(2, 90); sh.setColumnWidth(3, 90);
 }
 

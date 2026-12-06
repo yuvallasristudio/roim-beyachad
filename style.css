@@ -122,6 +122,14 @@ h3 { font-size: 1.15rem; }
 .card p { color: var(--muted); margin: 0; }
 .note { background: var(--teal-soft); border-radius: 12px; padding: 14px 18px; margin-top: 28px; }
 
+/* volunteer choices */
+.choices { margin: 6px 0 18px; }
+.choice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; }
+.choice-grid label.check { margin: 0; padding-block: 10px; padding-inline-end: 12px; padding-inline-start: 40px; border: 1.5px solid var(--line); border-radius: 12px; background: #FCFDFE; cursor: pointer; }
+.choice-grid label.check input { inset-inline-start: 12px; top: 13px; }
+.choice-grid label.check:has(input:checked) { border-color: var(--teal); background: var(--teal-soft); }
+@media (max-width: 560px) { .choice-grid { grid-template-columns: 1fr; } }
+
 /* opticians */
 .pros { background: linear-gradient(135deg, #176B6B, #0F5555); color: #fff; }
 .pros-inner { max-width: 760px; }
@@ -132,6 +140,8 @@ h3 { font-size: 1.15rem; }
 .pros-list li { background: rgba(255,255,255,.1); border-radius: 12px; padding: 10px 14px; }
 .pros .btn { background: #fff; color: var(--teal-dark); border-color: #fff; }
 .pros .btn:hover { background: var(--cream); }
+.pros .btn.btn-outline-light { background: transparent; color: #fff; border-color: #fff; }
+.pros .btn.btn-outline-light:hover { background: rgba(255,255,255,.12); }
 @media (max-width: 560px) { .pros-list { grid-template-columns: 1fr; } }
 
 /* forms */
@@ -227,3 +237,5 @@ details p { margin: 10px 0 0; color: var(--muted); }
   .rx-table { display: block; overflow-x: auto; font-size: .8rem; -webkit-overflow-scrolling: touch; }
   .rx-table select, .rx-table input { padding: .4em .1em; font-size: .85rem; min-width: 64px; }
 }
+fieldset.choices.invalid legend { color: var(--coral); }
+fieldset.choices.invalid legend::after { content: " – נא לבחור לפחות אפשרות אחת"; font-weight: 500; font-size: .95rem; }

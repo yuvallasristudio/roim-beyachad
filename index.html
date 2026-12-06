@@ -26,6 +26,7 @@
       <a href="#how">איך זה עובד</a>
       <a href="#what">מה אפשר לתרום</a>
       <a href="#need">צריכים משקפיים?</a>
+      <a href="#volunteer">התנדבות</a>
       <a href="#pros">לאופטיקאים</a>
       <a href="#contact">צור קשר</a>
       <a href="#donate" class="btn btn-small">לתרומה</a>
@@ -107,6 +108,52 @@
     </div>
   </section>
 
+  <!-- VOLUNTEER -->
+  <section id="volunteer" class="section alt">
+    <div class="wrap narrow">
+      <h2>רוצים להתנדב?</h2>
+      <p class="sub">כל עזרה מקרבת זוג משקפיים למי שצריך אותו. בוחרים במה נוח לכם לעזור, גם אם זה רק מדי פעם, ואנחנו ניצור קשר.</p>
+      <form id="volunteer-form" class="form" novalidate>
+        <div class="hp" aria-hidden="true"><label>לא למלא<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+        <div class="grid2">
+          <label>שם מלא *<input name="שם" required autocomplete="name"></label>
+          <label>טלפון *<input name="טלפון" type="tel" required autocomplete="tel" inputmode="tel"></label>
+          <label>אימייל<input name="אימייל" type="email" autocomplete="email"></label>
+          <label>עיר / אזור *<input name="עיר / אזור" required placeholder="למשל: חיפה והקריות"></label>
+        </div>
+
+        <fieldset class="choices">
+          <legend>איך תרצו לעזור? *</legend>
+          <div class="choice-grid">
+            <label class="check"><input type="checkbox" name="תחומי עזרה" value="איסוף ציוד מתורמים"> <span aria-hidden="true">🚗</span> איסוף ציוד מתורמים</label>
+            <label class="check"><input type="checkbox" name="תחומי עזרה" value="מסירת ציוד למקבלים"> <span aria-hidden="true">🤲</span> מסירת ציוד למקבלים</label>
+            <label class="check"><input type="checkbox" name="תחומי עזרה" value="אחסון ציוד אצלי"> <span aria-hidden="true">📦</span> אחסון ציוד אצלי (ארגז או מדף)</label>
+            <label class="check"><input type="checkbox" name="תחומי עזרה" value="נקודת איסוף בעסק / חנות"> <span aria-hidden="true">🏪</span> נקודת איסוף בעסק או בחנות שלי</label>
+            <label class="check"><input type="checkbox" name="תחומי עזרה" value="מיון וקטלוג ציוד"> <span aria-hidden="true">🗂️</span> מיון וקטלוג ציוד</label>
+            <label class="check"><input type="checkbox" name="תחומי עזרה" value="הפצה ברשתות ופרסום"> <span aria-hidden="true">📣</span> הפצה ברשתות ופרסום</label>
+            <label class="check"><input type="checkbox" name="תחומי עזרה" value="בדיקת ציוד – אופטומטריסט/אופטיקאי"> <span aria-hidden="true">👓</span> בדיקת ציוד (אופטומטריסט/ית או אופטיקאי/ת)</label>
+            <label class="check"><input type="checkbox" name="תחומי עזרה" value="אחר"> <span aria-hidden="true">✨</span> משהו אחר (פרטו בהערות)</label>
+          </div>
+        </fieldset>
+
+        <div class="grid3">
+          <label>יש לכם רכב?
+            <select name="רכב"><option>כן</option><option>לא</option><option>לפעמים</option></select>
+          </label>
+          <label>כמה זמן תוכלו לתת?
+            <select name="זמינות"><option>לפי הצורך, מדי פעם</option><option>פעם בחודש</option><option>כמה פעמים בחודש</option><option>כל שבוע</option></select>
+          </label>
+          <label>מקצוע / רישיון רלוונטי<input name="מקצוע / רישיון" placeholder="למשל: אופטומטריסט מוסמך"></label>
+        </div>
+        <label>הערות<textarea name="הערות" rows="2" placeholder="למשל: ימים ושעות נוחים, אזורים שאתם מגיעים אליהם"></textarea></label>
+
+        <label class="check consent"><input type="checkbox" name="הסכמה" value="כן" required> אני מעל גיל 18, ידוע לי שההתנדבות ללא תמורה, ואני מסכים/ה שהפרטים יישמרו וישמשו לתיאום ההתנדבות בהתאם ל<a href="privacy.html">מדיניות הפרטיות</a> ול<a href="terms.html">תנאי השימוש</a> *</label>
+        <button type="submit" class="btn btn-block">אני רוצה להתנדב</button>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
   <!-- OPTICIANS -->
   <section id="pros" class="section pros">
     <div class="wrap pros-inner">
@@ -120,7 +167,10 @@
           <li><span aria-hidden="true">👓 </span>להתקין עדשות במסגרות שנתרמו</li>
           <li><span aria-hidden="true">🤝 </span>להפנות אלינו לקוחות שזקוקים למשקפיים ואין להם אפשרות</li>
         </ul>
-        <a class="btn" href="mailto:roimbeyachad@gmail.com?subject=%D7%A9%D7%99%D7%AA%D7%95%D7%A3%20%D7%A4%D7%A2%D7%95%D7%9C%D7%94%20%E2%80%93%20%D7%A8%D7%95%D7%90%D7%99%D7%9D%20%D7%91%D7%99%D7%97%D7%93">דברו איתי</a>
+        <div class="cta-row">
+          <a class="btn" href="mailto:roimbeyachad@gmail.com?subject=%D7%A9%D7%99%D7%AA%D7%95%D7%A3%20%D7%A4%D7%A2%D7%95%D7%9C%D7%94%20%E2%80%93%20%D7%A8%D7%95%D7%90%D7%99%D7%9D%20%D7%91%D7%99%D7%97%D7%93">דברו איתי</a>
+          <a class="btn btn-outline-light" href="#volunteer">הרשמה כמתנדב/ת</a>
+        </div>
       </div>
     </div>
   </section>
