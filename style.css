@@ -1,14 +1,28 @@
+/* Heebo (SIL Open Font License, fonts/OFL.txt) – self-hosted, no third-party requests */
+@font-face {
+  font-family: "Heebo"; font-style: normal; font-weight: 400 800; font-display: swap;
+  src: url(fonts/heebo-hebrew.woff2) format("woff2");
+  unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;
+}
+@font-face {
+  font-family: "Heebo"; font-style: normal; font-weight: 400 800; font-display: swap;
+  src: url(fonts/heebo-latin.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* colours chosen to meet WCAG 2.1 AA contrast (IS 5568) */
 :root {
   --ink: #1D2B3A;
   --muted: #5B6B7B;
-  --teal: #1F8A8A;
-  --teal-dark: #176B6B;
+  --teal: #176B6B;
+  --teal-dark: #0F5555;
   --teal-soft: #DFF3F1;
   --orange: #F2994A;
-  --coral: #E05A5A;
+  --coral: #C62828;
   --cream: #FFF8EE;
   --bg: #FFFFFF;
   --line: #E3E8EE;
+  --field: #7A8A9A;
   --radius: 16px;
   --shadow: 0 6px 24px rgba(29, 43, 58, .08);
 }
@@ -24,6 +38,13 @@ body {
   font-size: 17px;
 }
 img { max-width: 100%; display: block; }
+
+/* accessibility helpers */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.skip-link { position: absolute; top: -100px; right: 12px; z-index: 100; background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 0 0 10px 10px; font-weight: 700; }
+.skip-link:focus { top: 0; }
+:focus-visible { outline: 3px solid #E07B00; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
 a { color: var(--teal-dark); }
 h1, h2, h3 { line-height: 1.25; margin: 0 0 .5em; }
 h2 { font-size: clamp(1.6rem, 3.5vw, 2.2rem); font-weight: 800; text-align: center; }
@@ -80,8 +101,7 @@ h3 { font-size: 1.15rem; }
 .hl { color: var(--teal); }
 .lead { font-size: 1.15rem; color: var(--muted); max-width: 540px; }
 .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
-.hero-art img { width: min(420px, 100%); margin-inline: auto; filter: drop-shadow(0 12px 30px rgba(29,43,58,.12)); animation: float 6s ease-in-out infinite; }
-@keyframes float { 50% { transform: translateY(-10px) rotate(2deg); } }
+.hero-art img { width: min(420px, 100%); margin-inline: auto; filter: drop-shadow(0 12px 30px rgba(29,43,58,.12)); }
 
 /* story */
 .story-card { background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); padding: 32px 36px; border-right: 6px solid var(--orange); font-size: 1.08rem; }
@@ -103,11 +123,11 @@ h3 { font-size: 1.15rem; }
 .note { background: var(--teal-soft); border-radius: 12px; padding: 14px 18px; margin-top: 28px; }
 
 /* opticians */
-.pros { background: linear-gradient(135deg, #1F8A8A, #176B6B); color: #fff; }
+.pros { background: linear-gradient(135deg, #176B6B, #0F5555); color: #fff; }
 .pros-inner { max-width: 760px; }
 .pros h2 { text-align: right; color: #fff; }
-.pros .eyebrow { color: #FFD9B0; }
-.pros p { color: #E6F4F2; }
+.pros .eyebrow { color: #FFE3C4; }
+.pros p { color: #fff; }
 .pros-list { list-style: none; padding: 0; margin: 18px 0 26px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 20px; }
 .pros-list li { background: rgba(255,255,255,.1); border-radius: 12px; padding: 10px 14px; }
 .pros .btn { background: #fff; color: var(--teal-dark); border-color: #fff; }
@@ -123,14 +143,15 @@ input, select, textarea {
   display: block; width: 100%; margin-top: 4px;
   font: inherit; font-size: 1rem; color: var(--ink);
   padding: .6em .75em;
-  border: 1.5px solid var(--line); border-radius: 10px;
+  border: 1.5px solid var(--field); border-radius: 10px;
   background: #fff;
 }
-input:focus, select:focus, textarea:focus { outline: none; border-color: var(--teal); box-shadow: 0 0 0 3px var(--teal-soft); }
+::placeholder { color: #6B7B8B; opacity: 1; }
+input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid #E07B00; outline-offset: 1px; border-color: var(--teal); }
 input[type="number"], input[type="tel"] { direction: ltr; text-align: right; }
 input.invalid, select.invalid, textarea.invalid { border-color: var(--coral); }
-label.check { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; }
-label.check input { width: auto; margin-top: 6px; flex-shrink: 0; }
+label.check { display: block; position: relative; padding-inline-start: 30px; font-weight: 400; }
+label.check input { position: absolute; inset-inline-start: 0; top: 5px; width: 18px; height: 18px; margin: 0; }
 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
 .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 16px; }
 .short { max-width: 220px; }
@@ -165,13 +186,24 @@ details p { margin: 10px 0 0; color: var(--muted); }
 .contact-card .icon { font-size: 1.5rem; }
 .share-title { margin-top: 40px; font-weight: 600; }
 .share-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
-.share-wa { background: #25D366; border-color: #25D366; }
-.share-wa:hover { background: #1DA851; border-color: #1DA851; }
-.share-fb { background: #1877F2; border-color: #1877F2; }
-.share-fb:hover { background: #0F5FCC; border-color: #0F5FCC; }
+.share-wa { background: #137A3C; border-color: #137A3C; }
+.share-wa:hover { background: #0E5E2E; border-color: #0E5E2E; }
+.share-fb { background: #1260CC; border-color: #1260CC; }
+.share-fb:hover { background: #0D4AA0; border-color: #0D4AA0; }
 
 .site-footer { background: var(--ink); color: #C9D3DD; padding: 28px 0; text-align: center; font-size: .95rem; }
 .site-footer a { color: #fff; }
+.footer-links { display: flex; gap: 8px 22px; justify-content: center; flex-wrap: wrap; margin: 0 0 10px; padding: 0; list-style: none; }
+.disclaimer { background: #FFF4E5; border-right: 5px solid var(--orange); border-radius: 10px; padding: 12px 16px; font-size: .95rem; margin: 0 0 20px; }
+.consent a { font-weight: 600; }
+
+/* legal pages */
+.legal { padding: 48px 0 72px; }
+.legal h1 { font-size: clamp(1.7rem, 4vw, 2.4rem); font-weight: 800; }
+.legal h2 { text-align: right; font-size: 1.3rem; margin-top: 1.8em; }
+.legal .updated { color: var(--muted); }
+.legal li { margin-bottom: .4em; }
+.back { display: inline-block; margin-bottom: 18px; font-weight: 600; }
 
 /* responsive */
 @media (max-width: 860px) {

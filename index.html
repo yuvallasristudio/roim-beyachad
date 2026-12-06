@@ -11,18 +11,17 @@
   <meta property="og:url" content="https://yuvallasristudio.github.io/roim-beyachad/">
   <meta property="og:type" content="website">
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link rel="preload" href="fonts/heebo-hebrew.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<a class="skip-link" href="#main">דילוג לתוכן הראשי</a>
 
 <header class="site-header">
   <div class="wrap header-inner">
-    <a href="#top" class="brand"><img src="assets/logo.svg" alt="" width="44" height="44"><span>רואים ביחד</span></a>
-    <button class="nav-toggle" aria-label="תפריט" aria-expanded="false">☰</button>
-    <nav class="nav">
+    <a href="#main" class="brand" aria-label="רואים ביחד – לראש הדף"><img src="assets/logo.svg" alt="" width="44" height="44"><span>רואים ביחד</span></a>
+    <button class="nav-toggle" type="button" aria-label="תפריט" aria-expanded="false" aria-controls="site-nav">☰</button>
+    <nav class="nav" id="site-nav" aria-label="ניווט ראשי">
       <a href="#story">הסיפור</a>
       <a href="#how">איך זה עובד</a>
       <a href="#what">מה אפשר לתרום</a>
@@ -34,13 +33,13 @@
   </div>
 </header>
 
-<main id="top">
+<main id="main" tabindex="-1">
 
   <!-- HERO -->
   <section class="hero">
     <div class="wrap hero-inner">
       <div class="hero-text">
-        <p class="eyebrow">פרויקט התנדבותי · ללא מטרות רווח</p>
+        <p class="eyebrow">פרויקט התנדבותי · הכול ללא תמורה</p>
         <h1>המשקפיים שכבר לא צריך<br><span class="hl">יכולים להחזיר למישהו את הראייה</span></h1>
         <p class="lead">עברתם ניתוח להסרת משקפיים? נשארו לכם במגירה משקפיים, עדשות מגע או ציוד ראייה? אנחנו אוספים אותם ומעבירים למי שלא יכול להרשות לעצמו.</p>
         <div class="cta-row">
@@ -97,14 +96,14 @@
     <div class="wrap">
       <h2>מה אפשר לתרום</h2>
       <div class="cards">
-        <div class="card"><div class="icon">👓</div><h3>משקפי ראייה</h3><p>לרחוק, לקריאה, מולטיפוקל וביפוקל. במצב תקין, גם עם שריטות קלות.</p></div>
-        <div class="card"><div class="icon">🕶️</div><h3>משקפי שמש עם מרשם</h3><p>משקפי שמש עם עדשות מותאמות מספר.</p></div>
-        <div class="card"><div class="icon">📖</div><h3>משקפי קריאה</h3><p>בכל חוזק, +1.00 ומעלה.</p></div>
-        <div class="card"><div class="icon">👁️</div><h3>עדשות מגע</h3><p>יומיות, שבועיות, דו-שבועיות וחודשיות, <strong>באריזה סגורה ובתוקף בלבד</strong>.</p></div>
-        <div class="card"><div class="icon">🧴</div><h3>נוזלים ואביזרים</h3><p>נוזל לעדשות (סגור ובתוקף), נרתיקים, בדי ניקוי ומחזיקי עדשות.</p></div>
-        <div class="card"><div class="icon">🖼️</div><h3>מסגרות</h3><p>מסגרות שלמות, גם בלי עדשות. אופטיקאי יכול להתקין בהן עדשות חדשות.</p></div>
+        <div class="card"><div class="icon" aria-hidden="true">👓</div><h3>משקפי ראייה</h3><p>לרחוק, לקריאה, מולטיפוקל וביפוקל. במצב תקין, גם עם שריטות קלות.</p></div>
+        <div class="card"><div class="icon" aria-hidden="true">🕶️</div><h3>משקפי שמש עם מרשם</h3><p>משקפי שמש עם עדשות מותאמות מספר.</p></div>
+        <div class="card"><div class="icon" aria-hidden="true">📖</div><h3>משקפי קריאה</h3><p>בכל חוזק, +1.00 ומעלה.</p></div>
+        <div class="card"><div class="icon" aria-hidden="true">👁️</div><h3>עדשות מגע</h3><p>יומיות, שבועיות, דו-שבועיות וחודשיות, <strong>באריזה סגורה ובתוקף בלבד</strong>.</p></div>
+        <div class="card"><div class="icon" aria-hidden="true">🧴</div><h3>נוזלים ואביזרים</h3><p>נוזל לעדשות (סגור ובתוקף), נרתיקים, בדי ניקוי ומחזיקי עדשות.</p></div>
+        <div class="card"><div class="icon" aria-hidden="true">🖼️</div><h3>מסגרות</h3><p>מסגרות שלמות, גם בלי עדשות. אופטיקאי יכול להתקין בהן עדשות חדשות.</p></div>
       </div>
-      <p class="note">💡 לא יודעים מה המספרים? זה בסדר גמור, אנחנו נבדוק. פשוט תרמו.</p>
+      <p class="note"><span aria-hidden="true">💡 </span>לא יודעים מה המספרים? זה בסדר גמור, אנחנו נבדוק. פשוט תרמו.</p>
     </div>
   </section>
 
@@ -116,10 +115,10 @@
         <h2>רוצים לקחת חלק במיזם?</h2>
         <p>הרבה מהציוד שמגיע אלינו מגיע בלי מספרים. כדי שיגיע לאדם הנכון, צריך מישהו שימדוד אותו. אם יש לכם חנות, רשת או קליניקה פרטית, אתם יכולים לעזור:</p>
         <ul class="pros-list">
-          <li>🔍 לבדוק ולמדוד ציוד שעוד לא קוטלג</li>
-          <li>📦 לשמש נקודת איסוף לתרומות בחנות</li>
-          <li>👓 להתקין עדשות במסגרות שנתרמו</li>
-          <li>🤝 להפנות אלינו לקוחות שזקוקים למשקפיים ואין להם אפשרות</li>
+          <li><span aria-hidden="true">🔍 </span>לבדוק ולמדוד ציוד שעוד לא קוטלג</li>
+          <li><span aria-hidden="true">📦 </span>לשמש נקודת איסוף לתרומות בחנות</li>
+          <li><span aria-hidden="true">👓 </span>להתקין עדשות במסגרות שנתרמו</li>
+          <li><span aria-hidden="true">🤝 </span>להפנות אלינו לקוחות שזקוקים למשקפיים ואין להם אפשרות</li>
         </ul>
         <a class="btn" href="mailto:roimbeyachad@gmail.com?subject=%D7%A9%D7%99%D7%AA%D7%95%D7%A3%20%D7%A4%D7%A2%D7%95%D7%9C%D7%94%20%E2%80%93%20%D7%A8%D7%95%D7%90%D7%99%D7%9D%20%D7%91%D7%99%D7%97%D7%93">דברו איתי</a>
       </div>
@@ -133,7 +132,7 @@
       <p class="sub">ממלאים כמה דקות, ואנחנו חוזרים אליכם לתיאום. אפשר להוסיף כמה פריטים שרוצים.</p>
 
       <form id="donate-form" class="form" novalidate>
-        <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off">
+        <div class="hp" aria-hidden="true"><label>לא למלא<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
 
         <fieldset>
           <legend>פרטי התורם/ת</legend>
@@ -166,7 +165,7 @@
         <fieldset>
           <legend>עוד משהו?</legend>
           <label>הערות<textarea name="הערות" rows="3" placeholder="למשל: שעות נוחות לאיסוף, מצב הציוד, כל דבר שחשוב שנדע"></textarea></label>
-          <label class="check"><input type="checkbox" name="הסכמה" value="כן" required> אני מאשר/ת שהציוד ניתן כתרומה ללא תמורה, ושהפרטים ישמשו רק לתיאום התרומה *</label>
+          <label class="check consent"><input type="checkbox" name="הסכמה" value="כן" required> אני מאשר/ת שהציוד ניתן כתרומה ללא תמורה, שקראתי את <a href="terms.html">תנאי השימוש</a> ואת <a href="privacy.html">מדיניות הפרטיות</a>, ושהפרטים ישמשו לתיאום התרומה וניהול המאגר *</label>
         </fieldset>
 
         <button type="submit" class="btn btn-block btn-big">שליחת הטופס</button>
@@ -181,7 +180,7 @@
       <h2>צריכים משקפיים ואין אפשרות להשיג?</h2>
       <p class="sub">השאירו פרטים ונבדוק אם יש במאגר משקפיים שמתאימים לכם, או למישהו שאתם מכירים. הפנייה דיסקרטית.</p>
       <form id="need-form" class="form" novalidate>
-        <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off">
+        <div class="hp" aria-hidden="true"><label>לא למלא<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
         <div class="grid2">
           <label>שם *<input name="שם" required></label>
           <label>טלפון *<input name="טלפון" type="tel" required inputmode="tel"></label>
@@ -197,6 +196,8 @@
         </label>
         <label>מספרים מהמרשם (אם יש)<textarea name="מרשם" rows="2" placeholder="למשל: ימין ‎-2.25 צילינדר ‎-0.75 ציר 180, שמאל ‎-2.00"></textarea></label>
         <label>הערות<textarea name="הערות" rows="2"></textarea></label>
+        <p class="disclaimer"><strong>חשוב לדעת:</strong> „רואים ביחד” הוא פרויקט התנדבותי ואינו נותן שירותי אופטומטריה. המשקפיים ניתנים כמו שהם, ומומלץ לבדוק את התאמתם אצל אופטומטריסט מוסמך לפני שימוש. עדשות מגע יימסרו רק בהצגת מרשם בתוקף.</p>
+        <label class="check consent"><input type="checkbox" name="הסכמה" value="כן" required> אני מסכים/ה שהפרטים, כולל נתוני המרשם, יישמרו וישמשו לבדיקת התאמה בהתאם ל<a href="privacy.html">מדיניות הפרטיות</a>. אם הפנייה עבור אדם אחר, קיבלתי את הסכמתו (ואם מדובר בקטין, את הסכמת הורהו) *</label>
         <button type="submit" class="btn btn-block">שליחת בקשה</button>
         <p class="form-status" role="status" aria-live="polite"></p>
       </form>
@@ -209,8 +210,9 @@
       <h2>שאלות נפוצות</h2>
       <details><summary>אני לא יודע/ת את המספרים של המשקפיים. אפשר לתרום?</summary><p>בטח. סמנו „לא יודע/ת” בטופס, ואנחנו נדאג למדידה לפני שהמשקפיים יעברו הלאה.</p></details>
       <details><summary>אפשר לתרום עדשות מגע פתוחות או שפג תוקפן?</summary><p>לא. מטעמי בריאות ובטיחות אנחנו מקבלים רק עדשות מגע ונוזלים באריזה סגורה ובתוקף.</p></details>
+      <details><summary>אתם אופטומטריסטים? המשקפיים מותאמים לי?</summary><p>לא. אנחנו פרויקט התנדבותי שמעביר ציוד שנתרם, כמו שהוא. אנחנו משתדלים להתאים לפי המספרים, אבל זו לא בדיקת ראייה ולא התאמה מקצועית. לפני שימוש מומלץ לבדוק את המשקפיים אצל אופטומטריסט מוסמך. עדשות מגע נמסרות רק בהצגת מרשם בתוקף.</p></details>
       <details><summary>זה עולה כסף?</summary><p>לא, לא לתורמים ולא למקבלים. הפרויקט התנדבותי לגמרי.</p></details>
-      <details><summary>מה קורה עם הפרטים שלי?</summary><p>הפרטים נשלחים רק לתיבת המייל של הפרויקט, ומשמשים רק לתיאום התרומה או ההתאמה. הם לא מועברים לאף אחד אחר.</p></details>
+      <details><summary>מה קורה עם הפרטים שלי?</summary><p>הפרטים נשמרים בגיליון מאובטח של הפרויקט ומשמשים רק לתיאום התרומה או ההתאמה. הם לא נמכרים ולא מועברים לגורם אחר, מלבד ספקי השירות הטכניים (Google) ואופטומטריסט מתנדב כשצריך לבדוק התאמה. כל הפרטים ב<a href="privacy.html">מדיניות הפרטיות</a>.</p></details>
     </div>
   </section>
 
@@ -220,13 +222,13 @@
       <h2>צור קשר</h2>
       <p class="sub">שאלות, רעיונות, רוצים להתנדב או לעזור בהפצה? נשמח לשמוע.</p>
       <div class="contact-row">
-        <a class="contact-card" href="mailto:roimbeyachad@gmail.com"><span class="icon">✉️</span><span>roimbeyachad@gmail.com</span></a>
-        <a class="contact-card" href="https://www.facebook.com/profile.php?id=100080477893807" target="_blank" rel="noopener"><span class="icon">📘</span><span>הדף שלנו בפייסבוק</span></a>
+        <a class="contact-card" href="mailto:roimbeyachad@gmail.com"><span class="icon" aria-hidden="true">✉️</span><span>roimbeyachad@gmail.com</span></a>
+        <a class="contact-card" href="https://www.facebook.com/profile.php?id=100080477893807" target="_blank" rel="noopener"><span class="icon" aria-hidden="true">📘</span><span>הדף שלנו בפייסבוק<span class="sr-only"> (נפתח בחלון חדש)</span></span></a>
       </div>
       <h3 class="share-title">עזרו לנו להגיע לעוד אנשים, שתפו:</h3>
       <div class="share-row">
-        <a class="btn btn-small share-wa" id="share-wa" target="_blank" rel="noopener">וואטסאפ</a>
-        <a class="btn btn-small share-fb" id="share-fb" target="_blank" rel="noopener">פייסבוק</a>
+        <a class="btn btn-small share-wa" id="share-wa" target="_blank" rel="noopener">וואטסאפ<span class="sr-only"> (נפתח בחלון חדש)</span></a>
+        <a class="btn btn-small share-fb" id="share-fb" target="_blank" rel="noopener">פייסבוק<span class="sr-only"> (נפתח בחלון חדש)</span></a>
         <button class="btn btn-small btn-ghost" id="share-copy" type="button">העתקת קישור</button>
       </div>
     </div>
@@ -235,6 +237,11 @@
 
 <footer class="site-footer">
   <div class="wrap">
+    <ul class="footer-links">
+      <li><a href="privacy.html">מדיניות פרטיות</a></li>
+      <li><a href="accessibility.html">הצהרת נגישות</a></li>
+      <li><a href="terms.html">תנאי שימוש</a></li>
+    </ul>
     <p>רואים ביחד · פרויקט התנדבותי לאיסוף ומסירת ציוד ראייה · <a href="mailto:roimbeyachad@gmail.com">roimbeyachad@gmail.com</a></p>
   </div>
 </footer>
@@ -271,14 +278,14 @@
   </div>
   <div class="rx">
     <table class="rx-table">
-      <thead><tr><th></th><th>ספרה (SPH)</th><th>צילינדר (CYL)</th><th>ציר (AXIS)</th><th>תוספת (ADD)</th></tr></thead>
+      <thead><tr><td></td><th scope="col">ספרה (SPH)</th><th scope="col">צילינדר (CYL)</th><th scope="col">ציר (AXIS)</th><th scope="col">תוספת (ADD)</th></tr></thead>
       <tbody>
-        <tr><th>עין ימין (OD)</th>
+        <tr><th scope="row">עין ימין (OD)</th>
           <td><select data-range="sph" data-label="ימין SPH"></select></td>
           <td><select data-range="cyl" data-label="ימין CYL"></select></td>
           <td><input type="number" min="0" max="180" step="1" data-label="ימין AXIS" placeholder="0–180"></td>
           <td><select data-range="add" data-label="ימין ADD"></select></td></tr>
-        <tr><th>עין שמאל (OS)</th>
+        <tr><th scope="row">עין שמאל (OS)</th>
           <td><select data-range="sph" data-label="שמאל SPH"></select></td>
           <td><select data-range="cyl" data-label="שמאל CYL"></select></td>
           <td><input type="number" min="0" max="180" step="1" data-label="שמאל AXIS" placeholder="0–180"></td>
@@ -320,15 +327,15 @@
     <label>מותג ודגם<input data-label="מותג ודגם" placeholder="למשל Acuvue Oasys"></label>
   </div>
   <table class="rx-table">
-    <thead><tr><th></th><th>עוצמה (PWR/SPH)</th><th>צילינדר (CYL)</th><th>ציר (AX)</th><th>קימור (BC)</th><th>קוטר (DIA)</th></tr></thead>
+    <thead><tr><td></td><th scope="col">עוצמה (PWR/SPH)</th><th scope="col">צילינדר (CYL)</th><th scope="col">ציר (AX)</th><th scope="col">קימור (BC)</th><th scope="col">קוטר (DIA)</th></tr></thead>
     <tbody>
-      <tr><th>עין ימין</th>
+      <tr><th scope="row">עין ימין</th>
         <td><select data-range="sph" data-label="ימין PWR"></select></td>
         <td><select data-range="cyl" data-label="ימין CYL"></select></td>
         <td><input type="number" min="0" max="180" step="10" data-label="ימין AX" placeholder="0–180"></td>
         <td><input type="number" min="7.5" max="10" step="0.1" data-label="ימין BC" placeholder="8.6"></td>
         <td><input type="number" min="12" max="16" step="0.1" data-label="ימין DIA" placeholder="14.2"></td></tr>
-      <tr><th>עין שמאל</th>
+      <tr><th scope="row">עין שמאל</th>
         <td><select data-range="sph" data-label="שמאל PWR"></select></td>
         <td><select data-range="cyl" data-label="שמאל CYL"></select></td>
         <td><input type="number" min="0" max="180" step="10" data-label="שמאל AX" placeholder="0–180"></td>

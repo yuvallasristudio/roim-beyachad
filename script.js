@@ -50,6 +50,10 @@ function renderBody(item) {
   const body = item.querySelector(".item-body");
   body.replaceChildren(document.getElementById(`tpl-${type}`).content.cloneNode(true));
   fillRanges(body);
+  // table cells have no visible <label>, so give each control an accessible name
+  body.querySelectorAll("table [data-label]").forEach((el) => {
+    el.setAttribute("aria-label", el.dataset.label.replace(/^(ימין|שמאל) /, "עין $1, "));
+  });
   const known = body.querySelector(".rx-known");
   if (known) {
     const rx = body.querySelector(".rx");
@@ -61,7 +65,9 @@ function renumber() {
   const items = itemsBox.querySelectorAll(".item");
   items.forEach((it, i) => {
     it.querySelector(".item-title").textContent = `פריט ${i + 1}`;
-    it.querySelector(".item-remove").hidden = items.length === 1;
+    const rm = it.querySelector(".item-remove");
+    rm.hidden = items.length === 1;
+    rm.setAttribute("aria-label", `הסרת פריט ${i + 1}`);
   });
 }
 
@@ -125,7 +131,7 @@ function validate(form) {
   let ok = true;
   form.querySelectorAll("[required]").forEach((el) => {
     const bad = el.type === "checkbox" ? !el.checked : !el.value.trim();
-    el.classList.toggle("invalid", bad);
+    el.classList.toggle("invalid", bad); el.setAttribute("aria-invalid", bad);
     if (bad && ok) { el.focus(); ok = false; }
   });
   return ok;
@@ -157,7 +163,7 @@ async function submit(form, subject, data, structured) {
   const status = form.querySelector(".form-status");
   const btn = form.querySelector("button[type=submit]");
   status.className = "form-status";
-  if (form.querySelector(".hp").value) return; // bot
+  if (form.querySelector(".hp input").value) return; // bot
   if (!validate(form)) { status.textContent = "נא למלא את שדות החובה המסומנים."; status.classList.add("err"); return; }
 
   btn.disabled = true;
@@ -182,7 +188,7 @@ document.getElementById("donate-form").addEventListener("submit", (e) => {
   const form = e.currentTarget;
   const donor = collectNamed(form);
   const data = { ...donor, ...collectItems() };
-  const structured = { form: "donation", honey: form.querySelector(".hp").value, donor, items: collectItemsStructured() };
+  const structured = { form: "donation", honey: form.querySelector(".hp input").value, donor, items: collectItemsStructured() };
   submit(form, `תרומה חדשה – ${data["שם"] || ""} (${data["עיר"] || ""})`, data, structured);
 });
 
@@ -190,12 +196,12 @@ document.getElementById("need-form").addEventListener("submit", (e) => {
   e.preventDefault();
   const form = e.currentTarget;
   const data = collectNamed(form);
-  const structured = { form: "request", honey: form.querySelector(".hp").value, fields: data };
+  const structured = { form: "request", honey: form.querySelector(".hp input").value, fields: data };
   submit(form, `בקשת משקפיים – ${data["שם"] || ""}`, data, structured);
 });
 
 document.querySelectorAll("[required]").forEach((el) =>
-  el.addEventListener("input", () => el.classList.remove("invalid")));
+  el.addEventListener("input", () => { el.classList.remove("invalid"); el.removeAttribute("aria-invalid"); }));
 
 // ===== share buttons =====
 const pageUrl = location.protocol.startsWith("http") ? location.href.split("#")[0] : "https://www.facebook.com/profile.php?id=100080477893807";
