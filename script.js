@@ -2,7 +2,7 @@
 // APPS_SCRIPT_URL: the Google Apps Script web-app URL (see apps-script/SETUP.md).
 // When set, forms are saved to the Google Sheet inventory (+ email alert).
 // When empty, forms are emailed via FormSubmit (first use sends an activation email).
-const APPS_SCRIPT_URL = "";
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyjJDTWNBDDNNEbNT7TXkIBTUB9W3aKEw8Hsk3-eepx0blaHSmv1Qdj4jelTWsPcb4JZg/exec";
 const PROJECT_EMAIL = "roimbeyachad@gmail.com";
 const FORMSUBMIT_URL = `https://formsubmit.co/ajax/${PROJECT_EMAIL}`;
 
