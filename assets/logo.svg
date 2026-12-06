@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="רואים ביחד">
+  <defs>
+    <g id="person">
+      <!-- arms: an arc on the ring that meets the neighbours' hands -->
+      <path d="M200.4,99.1 A168,168 0 0 1 311.6,99.1" fill="none" stroke-width="15" stroke-linecap="round"/>
+      <circle cx="256" cy="58" r="21"/>
+      <path d="M232,94 Q256,74 280,94 L274,136 Q256,146 238,136 Z"/>
+    </g>
+  </defs>
+  <circle cx="256" cy="256" r="250" fill="#FFF8EE"/>
+  <g>
+    <use href="#person" fill="#1F8A8A" stroke="#1F8A8A" transform="rotate(0 256 256)"/>
+    <use href="#person" fill="#F2994A" stroke="#F2994A" transform="rotate(40 256 256)"/>
+    <use href="#person" fill="#E05A5A" stroke="#E05A5A" transform="rotate(80 256 256)"/>
+    <use href="#person" fill="#F2C94C" stroke="#F2C94C" transform="rotate(120 256 256)"/>
+    <use href="#person" fill="#3E7CB1" stroke="#3E7CB1" transform="rotate(160 256 256)"/>
+    <use href="#person" fill="#1F8A8A" stroke="#1F8A8A" transform="rotate(200 256 256)"/>
+    <use href="#person" fill="#F2994A" stroke="#F2994A" transform="rotate(240 256 256)"/>
+    <use href="#person" fill="#E05A5A" stroke="#E05A5A" transform="rotate(280 256 256)"/>
+    <use href="#person" fill="#3E7CB1" stroke="#3E7CB1" transform="rotate(320 256 256)"/>
+  </g>
+  <!-- glasses -->
+  <g fill="none" stroke="#1D2B3A" stroke-width="11" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="158" y="212" width="84" height="66" rx="24" fill="#DFF3F1"/>
+    <rect x="270" y="212" width="84" height="66" rx="24" fill="#DFF3F1"/>
+    <path d="M242,234 Q256,220 270,234"/>
+    <path d="M158,226 L136,216"/>
+    <path d="M354,226 L376,216"/>
+  </g>
+  <!-- heart reflections -->
+  <path d="M200,236 c-6,-8 -18,-2 -12,8 l12,12 l12,-12 c6,-10 -6,-16 -12,-8z" fill="#E05A5A"/>
+  <path d="M312,236 c-6,-8 -18,-2 -12,8 l12,12 l12,-12 c6,-10 -6,-16 -12,-8z" fill="#E05A5A"/>
+  <text x="256" y="328" text-anchor="middle" font-family="Heebo, Arial, sans-serif" font-weight="800" font-size="34" fill="#1D2B3A">רואים ביחד</text>
+</svg>
