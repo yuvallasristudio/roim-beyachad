@@ -1,8 +1,10 @@
 // ===== settings =====
-// Forms are delivered by FormSubmit (free, no account, no server).
-// The first submission sends a one-time activation email to this address.
+// APPS_SCRIPT_URL: the Google Apps Script web-app URL (see apps-script/SETUP.md).
+// When set, forms are saved to the Google Sheet inventory (+ email alert).
+// When empty, forms are emailed via FormSubmit (first use sends an activation email).
+const APPS_SCRIPT_URL = "";
 const PROJECT_EMAIL = "roimbeyachad@gmail.com";
-const ENDPOINT = `https://formsubmit.co/ajax/${PROJECT_EMAIL}`;
+const FORMSUBMIT_URL = `https://formsubmit.co/ajax/${PROJECT_EMAIL}`;
 
 // ===== mobile nav =====
 const toggle = document.querySelector(".nav-toggle");
@@ -95,6 +97,20 @@ function collectItems() {
   return data;
 }
 
+function collectItemsStructured() {
+  return [...itemsBox.querySelectorAll(".item")].map((item) => {
+    const typeSel = item.querySelector(".item-type");
+    const rxHidden = item.querySelector(".rx.hidden");
+    const fields = [];
+    item.querySelectorAll(".item-body [data-label]").forEach((el) => {
+      if (rxHidden && rxHidden.contains(el)) return;
+      const v = fieldValue(el);
+      if (v) fields.push([el.dataset.label, v]);
+    });
+    return { type: fieldValue(typeSel), fields };
+  });
+}
+
 function collectNamed(form) {
   const data = {};
   form.querySelectorAll("[name]").forEach((el) => {
@@ -120,7 +136,24 @@ function mailtoFallback(subject, data) {
   return `mailto:${PROJECT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body).slice(0, 1800)}`;
 }
 
-async function submit(form, subject, data) {
+async function send(subject, data, structured) {
+  if (APPS_SCRIPT_URL) {
+    // text/plain body avoids a CORS preflight, which Apps Script can't answer
+    const res = await fetch(APPS_SCRIPT_URL, { method: "POST", body: JSON.stringify(structured) });
+    const json = await res.json();
+    if (!json.ok) throw new Error(json.error || "save failed");
+    return;
+  }
+  const res = await fetch(FORMSUBMIT_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify({ _subject: subject, _template: "table", _captcha: "false", ...data }),
+  });
+  const json = await res.json().catch(() => ({}));
+  if (!res.ok || String(json.success) !== "true") throw new Error(json.message || res.status);
+}
+
+async function submit(form, subject, data, structured) {
   const status = form.querySelector(".form-status");
   const btn = form.querySelector("button[type=submit]");
   status.className = "form-status";
@@ -130,13 +163,7 @@ async function submit(form, subject, data) {
   btn.disabled = true;
   status.textContent = "שולח…";
   try {
-    const res = await fetch(ENDPOINT, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({ _subject: subject, _template: "table", _captcha: "false", ...data }),
-    });
-    const json = await res.json().catch(() => ({}));
-    if (!res.ok || String(json.success) !== "true") throw new Error(json.message || res.status);
+    await send(subject, data, structured);
     status.textContent = "תודה! הטופס התקבל ונחזור אליך בהקדם 💙";
     status.classList.add("ok");
     form.reset();
@@ -153,15 +180,18 @@ async function submit(form, subject, data) {
 document.getElementById("donate-form").addEventListener("submit", (e) => {
   e.preventDefault();
   const form = e.currentTarget;
-  const data = { ...collectNamed(form), ...collectItems() };
-  submit(form, `תרומה חדשה – ${data["שם"] || ""} (${data["עיר"] || ""})`, data);
+  const donor = collectNamed(form);
+  const data = { ...donor, ...collectItems() };
+  const structured = { form: "donation", honey: form.querySelector(".hp").value, donor, items: collectItemsStructured() };
+  submit(form, `תרומה חדשה – ${data["שם"] || ""} (${data["עיר"] || ""})`, data, structured);
 });
 
 document.getElementById("need-form").addEventListener("submit", (e) => {
   e.preventDefault();
   const form = e.currentTarget;
   const data = collectNamed(form);
-  submit(form, `בקשת משקפיים – ${data["שם"] || ""}`, data);
+  const structured = { form: "request", honey: form.querySelector(".hp").value, fields: data };
+  submit(form, `בקשת משקפיים – ${data["שם"] || ""}`, data, structured);
 });
 
 document.querySelectorAll("[required]").forEach((el) =>

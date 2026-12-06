@@ -102,6 +102,18 @@ h3 { font-size: 1.15rem; }
 .card p { color: var(--muted); margin: 0; }
 .note { background: var(--teal-soft); border-radius: 12px; padding: 14px 18px; margin-top: 28px; }
 
+/* opticians */
+.pros { background: linear-gradient(135deg, #1F8A8A, #176B6B); color: #fff; }
+.pros-inner { max-width: 760px; }
+.pros h2 { text-align: right; color: #fff; }
+.pros .eyebrow { color: #FFD9B0; }
+.pros p { color: #E6F4F2; }
+.pros-list { list-style: none; padding: 0; margin: 18px 0 26px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 20px; }
+.pros-list li { background: rgba(255,255,255,.1); border-radius: 12px; padding: 10px 14px; }
+.pros .btn { background: #fff; color: var(--teal-dark); border-color: #fff; }
+.pros .btn:hover { background: var(--cream); }
+@media (max-width: 560px) { .pros-list { grid-template-columns: 1fr; } }
+
 /* forms */
 .form { background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); padding: 28px; }
 fieldset { border: 0; padding: 0; margin: 0 0 24px; min-width: 0; }
