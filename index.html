@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://formsubmit.co; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>רואים ביחד – מאגר משקפיים וציוד ראייה לתרומה</title>
   <meta name="description" content="רואים ביחד: פרויקט התנדבותי שאוסף משקפיים, עדשות מגע וציוד ראייה שכבר לא צריך, ומעביר אותם למי שלא יכול להרשות לעצמו.">
   <meta property="og:title" content="רואים ביחד – תרמו משקפיים, תנו ראייה במתנה">
@@ -116,10 +118,10 @@
       <form id="volunteer-form" class="form" novalidate>
         <div class="hp" aria-hidden="true"><label>לא למלא<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
         <div class="grid2">
-          <label>שם מלא *<input name="שם" required autocomplete="name"></label>
-          <label>טלפון *<input name="טלפון" type="tel" required autocomplete="tel" inputmode="tel"></label>
-          <label>אימייל<input name="אימייל" type="email" autocomplete="email"></label>
-          <label>עיר / אזור *<input name="עיר / אזור" required placeholder="למשל: חיפה והקריות"></label>
+          <label>שם מלא *<input maxlength="80" name="שם" required autocomplete="name"></label>
+          <label>טלפון *<input maxlength="20" pattern="[0-9+\-\s\(\)\.]{9,20}" title="מספר טלפון, למשל 050-1234567" name="טלפון" type="tel" required autocomplete="tel" inputmode="tel"></label>
+          <label>אימייל<input maxlength="100" name="אימייל" type="email" autocomplete="email"></label>
+          <label>עיר / אזור *<input maxlength="80" name="עיר / אזור" required placeholder="למשל: חיפה והקריות"></label>
         </div>
 
         <fieldset class="choices">
@@ -143,9 +145,9 @@
           <label>כמה זמן תוכלו לתת?
             <select name="זמינות"><option>לפי הצורך, מדי פעם</option><option>פעם בחודש</option><option>כמה פעמים בחודש</option><option>כל שבוע</option></select>
           </label>
-          <label>מקצוע / רישיון רלוונטי<input name="מקצוע / רישיון" placeholder="למשל: אופטומטריסט מוסמך"></label>
+          <label>מקצוע / רישיון רלוונטי<input maxlength="100" name="מקצוע / רישיון" placeholder="למשל: אופטומטריסט מוסמך"></label>
         </div>
-        <label>הערות<textarea name="הערות" rows="2" placeholder="למשל: ימים ושעות נוחים, אזורים שאתם מגיעים אליהם"></textarea></label>
+        <label>הערות<textarea maxlength="1000" name="הערות" rows="2" placeholder="למשל: ימים ושעות נוחים, אזורים שאתם מגיעים אליהם"></textarea></label>
 
         <label class="check consent"><input type="checkbox" name="הסכמה" value="כן" required> אני מעל גיל 18, ידוע לי שההתנדבות ללא תמורה, ואני מסכים/ה שהפרטים יישמרו וישמשו לתיאום ההתנדבות בהתאם ל<a href="privacy.html">מדיניות הפרטיות</a> ול<a href="terms.html">תנאי השימוש</a> *</label>
         <button type="submit" class="btn btn-block">אני רוצה להתנדב</button>
@@ -187,10 +189,10 @@
         <fieldset>
           <legend>פרטי התורם/ת</legend>
           <div class="grid2">
-            <label>שם מלא *<input name="שם" required autocomplete="name"></label>
-            <label>טלפון *<input name="טלפון" type="tel" required autocomplete="tel" inputmode="tel"></label>
-            <label>אימייל<input name="אימייל" type="email" autocomplete="email"></label>
-            <label>עיר / יישוב *<input name="עיר" required autocomplete="address-level2"></label>
+            <label>שם מלא *<input maxlength="80" name="שם" required autocomplete="name"></label>
+            <label>טלפון *<input maxlength="20" pattern="[0-9+\-\s\(\)\.]{9,20}" title="מספר טלפון, למשל 050-1234567" name="טלפון" type="tel" required autocomplete="tel" inputmode="tel"></label>
+            <label>אימייל<input maxlength="100" name="אימייל" type="email" autocomplete="email"></label>
+            <label>עיר / יישוב *<input maxlength="60" name="עיר" required autocomplete="address-level2"></label>
           </div>
           <div class="grid2">
             <label>דרך מועדפת ליצירת קשר
@@ -214,7 +216,7 @@
 
         <fieldset>
           <legend>עוד משהו?</legend>
-          <label>הערות<textarea name="הערות" rows="3" placeholder="למשל: שעות נוחות לאיסוף, מצב הציוד, כל דבר שחשוב שנדע"></textarea></label>
+          <label>הערות<textarea maxlength="1000" name="הערות" rows="3" placeholder="למשל: שעות נוחות לאיסוף, מצב הציוד, כל דבר שחשוב שנדע"></textarea></label>
           <label class="check consent"><input type="checkbox" name="הסכמה" value="כן" required> אני מאשר/ת שהציוד ניתן כתרומה ללא תמורה, שקראתי את <a href="terms.html">תנאי השימוש</a> ואת <a href="privacy.html">מדיניות הפרטיות</a>, ושהפרטים ישמשו לתיאום התרומה וניהול המאגר *</label>
         </fieldset>
 
@@ -232,9 +234,9 @@
       <form id="need-form" class="form" novalidate>
         <div class="hp" aria-hidden="true"><label>לא למלא<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
         <div class="grid2">
-          <label>שם *<input name="שם" required></label>
-          <label>טלפון *<input name="טלפון" type="tel" required inputmode="tel"></label>
-          <label>עיר / יישוב<input name="עיר"></label>
+          <label>שם *<input maxlength="80" name="שם" required></label>
+          <label>טלפון *<input maxlength="20" pattern="[0-9+\-\s\(\)\.]{9,20}" title="מספר טלפון, למשל 050-1234567" name="טלפון" type="tel" required inputmode="tel"></label>
+          <label>עיר / יישוב<input maxlength="60" name="עיר"></label>
           <label>הפנייה עבור
             <select name="עבור"><option>עבורי</option><option>עבור מישהו שאני מכיר/ה</option></select>
           </label>
@@ -244,8 +246,8 @@
             <option>משקפי ראייה לרחוק</option><option>משקפי קריאה</option><option>מולטיפוקל</option><option>עדשות מגע</option><option>לא בטוח/ה</option>
           </select>
         </label>
-        <label>מספרים מהמרשם (אם יש)<textarea name="מרשם" rows="2" placeholder="למשל: ימין ‎-2.25 צילינדר ‎-0.75 ציר 180, שמאל ‎-2.00"></textarea></label>
-        <label>הערות<textarea name="הערות" rows="2"></textarea></label>
+        <label>מספרים מהמרשם (אם יש)<textarea maxlength="300" name="מרשם" rows="2" placeholder="למשל: ימין ‎-2.25 צילינדר ‎-0.75 ציר 180, שמאל ‎-2.00"></textarea></label>
+        <label>הערות<textarea maxlength="1000" name="הערות" rows="2"></textarea></label>
         <p class="disclaimer"><strong>חשוב לדעת:</strong> „רואים ביחד” הוא פרויקט התנדבותי ואינו נותן שירותי אופטומטריה. המשקפיים ניתנים כמו שהם, ומומלץ לבדוק את התאמתם אצל אופטומטריסט מוסמך לפני שימוש. עדשות מגע יימסרו רק בהצגת מרשם בתוקף.</p>
         <label class="check consent"><input type="checkbox" name="הסכמה" value="כן" required> אני מסכים/ה שהפרטים, כולל נתוני המרשם, יישמרו וישמשו לבדיקת התאמה בהתאם ל<a href="privacy.html">מדיניות הפרטיות</a>. אם הפנייה עבור אדם אחר, קיבלתי את הסכמתו (ואם מדובר בקטין, את הסכמת הורהו) *</label>
         <button type="submit" class="btn btn-block">שליחת בקשה</button>
@@ -345,7 +347,7 @@
     <label class="short">מרחק אישונים (PD)<input type="number" min="40" max="80" step="0.5" data-label="PD" placeholder="למשל 63"></label>
   </div>
   <div class="grid3">
-    <label>מידת מסגרת<input data-label="מידת מסגרת" placeholder="למשל 52□18-140" title="כתוב בצד הפנימי של הזרוע"></label>
+    <label>מידת מסגרת<input maxlength="30" data-label="מידת מסגרת" placeholder="למשל 52□18-140" title="כתוב בצד הפנימי של הזרוע"></label>
     <label>סגנון
       <select data-label="סגנון"><option>יוניסקס</option><option>נשים</option><option>גברים</option><option>ילדים</option></select>
     </label>
@@ -353,7 +355,7 @@
       <select data-label="מצב"><option>כמו חדש</option><option>טוב</option><option>שריטות קלות</option><option>דורש תיקון</option></select>
     </label>
     <label>גיל המשקפיים (שנים)<input type="number" min="0" max="30" data-label="גיל (שנים)"></label>
-    <label>צבע / חומר<input data-label="צבע / חומר" placeholder="למשל שחור, מתכת"></label>
+    <label>צבע / חומר<input maxlength="60" data-label="צבע / חומר" placeholder="למשל שחור, מתכת"></label>
     <label>כמות<input type="number" min="1" value="1" data-label="כמות"></label>
   </div>
 </template>
@@ -374,7 +376,7 @@
     <label>סוג עדשה
       <select data-label="סוג עדשה"><option>ספריות (רגילות)</option><option>טוריות (לצילינדר)</option><option>מולטיפוקל</option><option>צבעוניות</option></select>
     </label>
-    <label>מותג ודגם<input data-label="מותג ודגם" placeholder="למשל Acuvue Oasys"></label>
+    <label>מותג ודגם<input maxlength="80" data-label="מותג ודגם" placeholder="למשל Acuvue Oasys"></label>
   </div>
   <table class="rx-table">
     <thead><tr><td></td><th scope="col">עוצמה (PWR/SPH)</th><th scope="col">צילינדר (CYL)</th><th scope="col">ציר (AX)</th><th scope="col">קימור (BC)</th><th scope="col">קוטר (DIA)</th></tr></thead>
@@ -403,24 +405,24 @@
 
 <template id="tpl-frame">
   <div class="grid3">
-    <label>מידת מסגרת<input data-label="מידת מסגרת" placeholder="למשל 52□18-140"></label>
+    <label>מידת מסגרת<input maxlength="30" data-label="מידת מסגרת" placeholder="למשל 52□18-140"></label>
     <label>סגנון<select data-label="סגנון"><option>יוניסקס</option><option>נשים</option><option>גברים</option><option>ילדים</option></select></label>
     <label>מצב<select data-label="מצב"><option>כמו חדש</option><option>טוב</option><option>דורש תיקון</option></select></label>
-    <label>צבע / חומר<input data-label="צבע / חומר"></label>
+    <label>צבע / חומר<input maxlength="60" data-label="צבע / חומר"></label>
     <label>כמות<input type="number" min="1" value="1" data-label="כמות"></label>
   </div>
 </template>
 
 <template id="tpl-solution">
   <div class="grid3">
-    <label>מה זה?<input data-label="תיאור" placeholder="למשל נוזל Opti-Free 300 מ״ל"></label>
+    <label>מה זה?<input maxlength="300" data-label="תיאור" placeholder="למשל נוזל Opti-Free 300 מ״ל"></label>
     <label>כמות<input type="number" min="1" value="1" data-label="כמות"></label>
     <label>תוקף<input type="month" data-label="תוקף"></label>
   </div>
 </template>
 
 <template id="tpl-other">
-  <label>תיאור<textarea rows="2" data-label="תיאור" placeholder="ספרו לנו מה יש לכם"></textarea></label>
+  <label>תיאור<textarea maxlength="300" rows="2" data-label="תיאור" placeholder="ספרו לנו מה יש לכם"></textarea></label>
 </template>
 
 <script src="script.js"></script>

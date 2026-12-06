@@ -6,6 +6,8 @@ const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyGarXJ-HAufYfu
 const PROJECT_EMAIL = "roimbeyachad@gmail.com";
 const FORMSUBMIT_URL = `https://formsubmit.co/ajax/${PROJECT_EMAIL}`;
 
+const PAGE_LOADED_AT = Date.now();
+
 // ===== mobile nav =====
 const toggle = document.querySelector(".nav-toggle");
 const nav = document.querySelector(".nav");
@@ -135,11 +137,15 @@ function validate(form) {
   let first = null;
   const nameOf = (el) => {
     if (el.name === "הסכמה") return "תיבת האישור";
+    if (el.getAttribute("aria-label")) return el.getAttribute("aria-label");
     const label = el.closest("label");
-    return label ? label.firstChild.textContent.replace("*", "").trim() : el.name;
+    return label ? label.firstChild.textContent.replace("*", "").trim() : (el.dataset.label || el.name);
   };
-  form.querySelectorAll("[required]").forEach((el) => {
-    const bad = el.type === "checkbox" ? !el.checked : !el.value.trim();
+  form.querySelectorAll("input, textarea, select").forEach((el) => {
+    if (el.closest(".hp") || el.closest("fieldset.choices")) return;
+    const empty = el.type === "checkbox" ? !el.checked : !el.value.trim();
+    const bad = (el.required && empty) || (!empty && !el.checkValidity());
+    if (!bad && !el.classList.contains("invalid")) return;
     el.classList.toggle("invalid", bad);
     el.setAttribute("aria-invalid", bad);
     if (bad) { missing.push(nameOf(el)); first = first || el; }
@@ -169,7 +175,7 @@ async function send(subject, data, structured) {
     // text/plain body avoids a CORS preflight, which Apps Script can't answer
     const res = await fetch(APPS_SCRIPT_URL, { method: "POST", body: JSON.stringify(structured) });
     const json = await res.json();
-    if (!json.ok) throw new Error(json.error || "save failed");
+    if (!json.ok) { const e = new Error(json.error || "save failed"); e.server = json; throw e; }
     return;
   }
   const res = await fetch(FORMSUBMIT_URL, {
@@ -203,6 +209,16 @@ async function submit(form, subject, data, structured) {
     if (form.id === "donate-form") { itemsBox.replaceChildren(); addItem(); }
   } catch (err) {
     console.warn("form submit failed:", err);
+    if (err.server && err.server.error === "invalid") {
+      status.textContent = `חלק מהפרטים לא תקינים${err.server.field ? ` (${err.server.field})` : ""}. נא לבדוק ולנסות שוב.`;
+      status.classList.add("err");
+      return;
+    }
+    if (err.server && err.server.error === "busy") {
+      status.textContent = "יש עומס רגעי. נסו שוב בעוד כמה דקות, או כתבו לנו במייל.";
+      status.classList.add("err");
+      return;
+    }
     status.innerHTML = `לא הצלחנו לשלוח כרגע. אפשר <a href="${mailtoFallback(subject, data)}">לשלוח את הפרטים במייל</a> במקום.`;
     status.classList.add("err");
   } finally {
@@ -215,7 +231,7 @@ document.getElementById("donate-form").addEventListener("submit", (e) => {
   const form = e.currentTarget;
   const donor = collectNamed(form);
   const data = { ...donor, ...collectItems() };
-  const structured = { form: "donation", honey: form.querySelector(".hp input").value, donor, items: collectItemsStructured() };
+  const structured = { form: "donation", honey: form.querySelector(".hp input").value, elapsed: Date.now() - PAGE_LOADED_AT, donor, items: collectItemsStructured() };
   submit(form, `תרומה חדשה – ${data["שם"] || ""} (${data["עיר"] || ""})`, data, structured);
 });
 
@@ -223,7 +239,7 @@ document.getElementById("need-form").addEventListener("submit", (e) => {
   e.preventDefault();
   const form = e.currentTarget;
   const data = collectNamed(form);
-  const structured = { form: "request", honey: form.querySelector(".hp input").value, fields: data };
+  const structured = { form: "request", honey: form.querySelector(".hp input").value, elapsed: Date.now() - PAGE_LOADED_AT, fields: data };
   submit(form, `בקשת משקפיים – ${data["שם"] || ""}`, data, structured);
 });
 
@@ -231,7 +247,7 @@ document.getElementById("volunteer-form").addEventListener("submit", (e) => {
   e.preventDefault();
   const form = e.currentTarget;
   const data = collectNamed(form);
-  const structured = { form: "volunteer", honey: form.querySelector(".hp input").value, fields: data };
+  const structured = { form: "volunteer", honey: form.querySelector(".hp input").value, elapsed: Date.now() - PAGE_LOADED_AT, fields: data };
   submit(form, `מתנדב/ת חדש/ה – ${data["שם"] || ""}`, data, structured);
 });
 document.querySelectorAll("fieldset.choices input").forEach((b) => b.addEventListener("change", () => {
@@ -240,10 +256,15 @@ document.querySelectorAll("fieldset.choices input").forEach((b) => b.addEventLis
   fs.querySelectorAll("input").forEach((x) => x.removeAttribute("aria-invalid"));
 }));
 
-document.querySelectorAll("input[type=checkbox][required]").forEach((el) =>
-  el.addEventListener("change", () => { if (el.checked) { el.classList.remove("invalid"); el.removeAttribute("aria-invalid"); } }));
-document.querySelectorAll("[required]").forEach((el) =>
-  el.addEventListener("input", () => { el.classList.remove("invalid"); el.removeAttribute("aria-invalid"); }));
+// clear the red error state as soon as the user fixes a field (works for dynamically added items too)
+["input", "change"].forEach((evt) => document.addEventListener(evt, (e) => {
+  const el = e.target;
+  if (!el.classList || !el.classList.contains("invalid")) return;
+  const empty = el.type === "checkbox" ? !el.checked : !el.value.trim();
+  if ((el.required && empty) || (!empty && !el.checkValidity())) return;
+  el.classList.remove("invalid");
+  el.removeAttribute("aria-invalid");
+}));
 
 // ===== share buttons =====
 const pageUrl = location.protocol.startsWith("http") ? location.href.split("#")[0] : "https://www.facebook.com/profile.php?id=100080477893807";
